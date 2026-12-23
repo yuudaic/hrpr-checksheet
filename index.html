@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人事広報に頼めるお仕事一覧（A4一枚チェックシート）</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --navy:#1f3a5f; --orange:#f08a24; --cream:#fff6e8; --mint:#3e9e7b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d8d8d8; }
+  body { font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; color: #2b2b2b; -webkit-print-color-adjust: exact; print-color-adjust: exact; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; background: #fff; position: relative; overflow: hidden; padding: 0; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+  @media print { html, body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+
+  header { background: var(--navy); color: #fff; padding: 5mm 11mm 4mm; display: flex; justify-content: space-between; align-items: flex-end; }
+  header h1 { font-size: 8mm; font-weight: 900; letter-spacing: .04em; }
+  header h1 small { display: block; font-size: 3.3mm; font-weight: 500; letter-spacing: .05em; opacity: .9; margin-bottom: 1mm; }
+  header .brand { font-size: 4.4mm; font-weight: 900; letter-spacing: .15em; text-align: right; }
+  header .brand small { display: block; font-size: 2.8mm; font-weight: 500; letter-spacing: .02em; opacity: .85; }
+
+  .info { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 4mm; padding: 4mm 11mm 0; font-size: 3.2mm; }
+  .info div { border-bottom: .3mm solid #999; padding-bottom: .5mm; }
+  .info span { color: #666; margin-right: 2mm; }
+  .guide { margin: 3mm 11mm 0; background: var(--cream); border-radius: 2.5mm; padding: 2.4mm 4mm; font-size: 3.2mm; }
+  .guide b { color: var(--orange); }
+
+  .grid { padding: 3mm 11mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 5mm; align-items: start; }
+  .grp { break-inside: avoid; }
+  .grp h2 { font-size: 3.7mm; font-weight: 900; color: #fff; background: var(--navy); padding: .9mm 3mm; border-radius: 1.5mm 1.5mm 0 0; }
+  .grp h2 small { font-weight: 500; font-size: 2.6mm; margin-left: 1.5mm; opacity: .9; }
+  .grp.eff h2 { background: var(--orange); }
+  .grp ul { list-style: none; border: .3mm solid #d8d0c0; border-top: none; border-radius: 0 0 1.5mm 1.5mm; padding: 1mm 2.5mm; }
+  .grp li label { display: flex; align-items: center; gap: 2mm; padding: .25mm 0; font-size: 3.2mm; cursor: pointer; }
+  .grp li + li { border-top: .2mm dotted #ddd; }
+  input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 3.6mm; height: 3.6mm; border: .45mm solid var(--navy); border-radius: .8mm; background: #fff; position: relative; }
+  input[type=checkbox]:checked { background: var(--orange); border-color: var(--orange); }
+  input[type=checkbox]:checked::after { content: "✓"; position: absolute; left: .3mm; top: -.9mm; color: #fff; font-size: 3.4mm; font-weight: 900; }
+  .sp { color: var(--orange); font-weight: 900; margin-left: .5mm; }
+
+  .other { margin: 3mm 11mm 0; border: .4mm solid var(--navy); border-radius: 2mm; padding: 2mm 3.5mm; }
+  .other h2 { font-size: 3.5mm; font-weight: 900; color: var(--navy); }
+  .other .lines { height: 6mm; margin-top: 1.5mm; background: repeating-linear-gradient(transparent 0 5.7mm, #bbb 5.7mm 6mm); }
+  .notes { margin: 2mm 11mm 0; font-size: 2.6mm; color: #555; line-height: 1.6; }
+  .notes b { color: var(--navy); }
+  footer { position: absolute; left: 0; right: 0; bottom: 0; height: 24mm; background: var(--cream); padding: 2.5mm 11mm; display: flex; gap: 4mm; align-items: center; }
+  footer .qr { width: 19mm; height: 19mm; flex: none; background: #fff; }
+  footer .l { font-weight: 900; color: var(--navy); font-size: 3.6mm; line-height: 1.4; flex: 1; }
+  footer .l span { display: block; font-size: 3.2mm; margin-top: 1mm; }
+  footer .r { text-align: right; font-size: 2.8mm; color: #555; line-height: 1.6; }
+
+  footer a { color: inherit; text-decoration: none; }
+
+  /* ===== スマホ表示（画面幅が狭いとき）。PC・印刷はA4固定 ===== */
+  @media screen and (max-width: 799px) {
+    html, body { background: #fff; }
+    .page { width: 100%; height: auto; margin: 0; box-shadow: none; overflow: visible; }
+    header { padding: 16px 16px 14px; align-items: flex-start; flex-wrap: wrap; gap: 6px; }
+    header h1 { font-size: 24px; line-height: 1.3; }
+    header h1 small { font-size: 12px; margin-bottom: 4px; }
+    header .brand { font-size: 15px; }
+    header .brand small { font-size: 11px; }
+    .info { grid-template-columns: 1fr; gap: 14px; padding: 16px 16px 0; font-size: 14px; }
+    .guide { margin: 14px 16px 0; font-size: 13px; padding: 10px 12px; line-height: 1.6; }
+    .grid { grid-template-columns: 1fr; gap: 14px; padding: 14px 16px 0; }
+    .grp h2 { font-size: 16px; padding: 7px 12px; border-radius: 6px 6px 0 0; }
+    .grp h2 small { font-size: 11px; display: block; margin: 2px 0 0; }
+    .grp ul { padding: 4px 12px; }
+    .grp li label { font-size: 16px; padding: 10px 0; gap: 12px; line-height: 1.4; }
+    input[type=checkbox] { width: 24px; height: 24px; border-width: 2px; border-radius: 5px; }
+    input[type=checkbox]:checked::after { left: 3px; top: -3px; font-size: 22px; }
+    .grp.eff { grid-column: auto !important; }
+    .grp.eff ul { display: block !important; }
+    .other { margin: 14px 16px 0; padding: 10px 12px; }
+    .other h2 { font-size: 15px; }
+    .other h2 span { display: block; font-size: 12px !important; margin-top: 2px; }
+    .other .lines { height: 90px; background-size: 100% 30px; background: repeating-linear-gradient(transparent 0 29px, #bbb 29px 30px); }
+    .notes { margin: 14px 16px 0; font-size: 12px; line-height: 1.7; }
+    footer { position: static; height: auto; margin-top: 16px; padding: 16px; flex-wrap: wrap; gap: 12px; }
+    footer .qr { width: 90px; height: 90px; }
+    footer .l { font-size: 15px; flex: 1 1 140px; }
+    footer .l span { font-size: 14px; margin-top: 4px; }
+    footer .r { text-align: left; font-size: 14px; width: 100%; line-height: 1.9; }
+    footer .r a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+  }
+</style>
+</head>
+<body>
+<section class="page">
+  <header>
+    <h1><small>頼みたい仕事に ☑ をお願いします</small>人事広報に頼めるお仕事一覧</h1>
+    <div class="brand">人事広報<small>千葉 雄大</small></div>
+  </header>
+
+  <div class="info">
+    <div><span>会社名</span></div>
+    <div><span>ご担当</span></div>
+    <div><span>記入日</span></div>
+  </div>
+  <p class="guide">迷うものは、印だけで大丈夫です。<b>どの項目も、内容によって別途お見積もりになる場合があります。</b>（<b>※</b>は特に、なりやすい項目です）</p>
+
+  <div class="grid">
+    <div class="grp">
+      <h2>人事・採用</h2>
+      <ul>
+        <li><label><input type="checkbox">求人票の作成・改善</label></li>
+        <li><label><input type="checkbox">求人の提出・更新のお手伝い</label></li>
+        <li><label><input type="checkbox">他社の求人情報調べ</label></li>
+        <li><label><input type="checkbox">応募者情報の整理</label></li>
+        <li><label><input type="checkbox">面接資料の作成</label></li>
+        <li><label><input type="checkbox">採用の進み具合の管理</label></li>
+        <li><label><input type="checkbox">高校訪問の準備</label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h2>人事・労務まわり<small>整理まで。最終判断はお客様</small></h2>
+      <ul>
+        <li><label><input type="checkbox">勤怠データのチェック</label></li>
+        <li><label><input type="checkbox">有給休暇の取得状況の整理</label></li>
+        <li><label><input type="checkbox">従業員名簿の整理</label></li>
+        <li><label><input type="checkbox">資格・更新期限の管理</label></li>
+        <li><label><input type="checkbox">入社案内資料の作成</label></li>
+        <li><label><input type="checkbox">従業員アンケート</label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>採用の広報</h2>
+      <ul>
+        <li><label><input type="checkbox">採用ページの更新</label></li>
+        <li><label><input type="checkbox">会社紹介資料の作成</label></li>
+        <li><label><input type="checkbox">仕事内容の紹介記事</label></li>
+        <li><label><input type="checkbox">採用パンフレットの作成<span class="sp">※</span></label></li>
+        <li><label><input type="checkbox">社長・社員インタビュー<span class="sp">※</span></label></li>
+        <li><label><input type="checkbox">職場の写真・動画撮影<span class="sp">※</span></label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h2>会社の広報</h2>
+      <ul>
+        <li><label><input type="checkbox">ホームページの更新</label></li>
+        <li><label><input type="checkbox">ブログ・お知らせの掲載</label></li>
+        <li><label><input type="checkbox">施工実績の掲載</label></li>
+        <li><label><input type="checkbox">SNS投稿の作成</label></li>
+        <li><label><input type="checkbox">LINE公式の運用補助</label></li>
+        <li><label><input type="checkbox">Googleビジネスプロフィールの更新</label></li>
+        <li><label><input type="checkbox">写真・動画の整理</label></li>
+        <li><label><input type="checkbox">チラシ・ポスターの作成<span class="sp">※</span></label></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h2>社内の広報</h2>
+      <ul>
+        <li><label><input type="checkbox">社内報の作成</label></li>
+        <li><label><input type="checkbox">社内向けお知らせ</label></li>
+        <li><label><input type="checkbox">朝礼資料の作成</label></li>
+        <li><label><input type="checkbox">安全教育資料の作成</label></li>
+        <li><label><input type="checkbox">会議資料・議事録の作成</label></li>
+        <li><label><input type="checkbox">業務マニュアルの作成</label></li>
+      </ul>
+    </div>
+    <div class="grp">
+      <h2>総務・事務</h2>
+      <ul>
+        <li><label><input type="checkbox">請求書・領収書の整理</label></li>
+        <li><label><input type="checkbox">紙書類のデータ化</label></li>
+        <li><label><input type="checkbox">Excelデータの整理</label></li>
+        <li><label><input type="checkbox">日報の整理・集計</label></li>
+        <li><label><input type="checkbox">会計ソフトへの入力補助</label></li>
+        <li><label><input type="checkbox">共有フォルダの整理</label></li>
+        <li><label><input type="checkbox">書類のひな型作成</label></li>
+        <li><label><input type="checkbox">営業資料の作成</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid" style="padding-top:3mm">
+    <div class="grp eff" style="grid-column: 1 / 3">
+      <h2>毎日の手間を減らす</h2>
+      <ul style="display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:4mm">
+        <li><label><input type="checkbox">転記作業を減らしたい</label></li>
+        <li><label><input type="checkbox">集計作業を減らしたい</label></li>
+        <li><label><input type="checkbox">書類づくりを楽にしたい</label></li>
+        <li><label><input type="checkbox">今使っているソフトを使いこなしたい</label></li>
+        <li><label><input type="checkbox">AIを使ってみたい</label></li>
+        <li><label><input type="checkbox">パソコン操作を教えてほしい</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="other">
+    <h2>その他（自由記入）　<span style="font-weight:500;font-size:2.9mm;color:#555">一覧にない仕事も、対応できる場合があります</span></h2>
+    <div class="lines"></div>
+  </div>
+
+  <p class="notes">
+    <b>ご案内：</b>訪問は1回2.5時間が目安（延びても3時間まで）。訪問時間内で終わる仕事が対象で、持ち帰り・緊急対応は行っていません。お仕事の内容や量によっては、※以外の項目も別途お見積もりとなり、ご承認後に着手します。振込の実行、経営・採用・労務・税務の最終判断は、お客様にお願いします。
+  </p>
+
+  <footer>
+    <img class="qr" src="img/qr.png" alt="QRコード">
+    <div class="l">お問い合わせ・お申込みは<br>QRコードから<span>人事広報　千葉 雄大</span></div>
+    <div class="r">メール：<a href="mailto:info@yuudai.site">info@yuudai.site</a><br>Web：<a href="https://yuudai.site">https://yuudai.site</a></div>
+  </footer>
+</section>
+</body>
+</html>
