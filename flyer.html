@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人事広報｜定期訪問プラン チラシ（A4両面）</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #1f3a5f;
+    --orange: #f08a24;
+    --orange-d: #d9710c;
+    --cream: #fff6e8;
+    --mint: #6cc4a1;
+    --mint-d: #3e9e7b;
+    --ink: #2b2b2b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #d8d8d8; }
+  body {
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    line-height: 1.5;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    margin: 8mm auto;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,.25);
+    page-break-after: always; break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  @media print {
+    html, body { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  img { display: block; }
+
+  /* ===== 表面 ===== */
+  .p1 { background: var(--cream); }
+  .p1 .top {
+    background: var(--navy); color: #fff;
+    height: 20mm; padding: 0 12mm;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-size: 8mm; font-weight: 900; letter-spacing: .15em; }
+  .brand small { font-size: 3.2mm; font-weight: 500; letter-spacing: .05em; margin-left: 4mm; opacity: .9; }
+  .badge {
+    background: var(--orange); color: #fff; font-weight: 900;
+    font-size: 4.6mm; padding: 1.8mm 5mm; border-radius: 10mm;
+    box-shadow: 0 1mm 0 var(--orange-d);
+  }
+  .hero { position: relative; padding: 8mm 12mm 0; height: 101mm; }
+  .hero .lead { font-size: 4.2mm; font-weight: 700; color: var(--navy); }
+  .hero h1 {
+    font-size: 15.5mm; line-height: 1.18; font-weight: 900; color: var(--navy);
+    margin-top: 3mm; letter-spacing: .02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--orange); }
+  .hero .sub { margin-top: 5mm; font-size: 4.6mm; font-weight: 700; width: 96mm; line-height: 1.6; }
+  .hero .sub b { background: linear-gradient(transparent 60%, #ffd9a8 60%); }
+  .hero-img {
+    position: absolute; right: 0; bottom: -2mm; width: 108mm;
+    border-radius: 6mm 0 0 6mm;
+  }
+  .worry { padding: 3mm 12mm 0; }
+  .sec-title {
+    display: inline-block; background: var(--navy); color: #fff;
+    font-size: 5mm; font-weight: 900; padding: 1.6mm 6mm; border-radius: 2mm;
+  }
+  .worry ul { list-style: none; margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm 5mm; }
+  .worry li {
+    background: #fff; border-radius: 3mm; padding: 3mm 4mm 3mm 11mm; position: relative;
+    font-size: 4.2mm; font-weight: 700; border: .4mm solid #f3d7b0;
+  }
+  .worry li::before {
+    content: "✓"; position: absolute; left: 3.5mm; top: 50%; transform: translateY(-50%);
+    width: 5mm; height: 5mm; border-radius: 50%; background: var(--orange); color: #fff;
+    font-size: 3.6mm; line-height: 5mm; text-align: center; font-weight: 900;
+  }
+  .answer { margin: 4mm 12mm 0; text-align: center; }
+  .answer .arrow { color: var(--orange); font-size: 7mm; line-height: 1; }
+  .answer .msg { font-size: 6.4mm; font-weight: 900; color: var(--navy); margin-top: 1mm; }
+  .answer .msg em { font-style: normal; color: var(--orange); }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 5mm 12mm 0; }
+  .point { background: #fff; border-radius: 4mm; padding: 4mm; text-align: center; border-top: 1.6mm solid var(--mint); box-shadow: 0 .6mm 0 #ecdcc3; }
+  .point .no { font-size: 3.4mm; font-weight: 900; color: var(--mint-d); letter-spacing: .1em; }
+  .point h3 { font-size: 5mm; font-weight: 900; color: var(--navy); margin: 1mm 0 2mm; }
+  .point p { font-size: 3.5mm; text-align: left; line-height: 1.55; }
+  .p1 .bottom {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 50mm;
+    background: var(--orange); color: #fff; padding: 5mm 12mm;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .p1 .bottom .l .t1 { font-size: 4.4mm; max-width: 100mm; line-height: 1.5; font-weight: 900; }
+  .p1 .bottom .l .t2 { font-size: 3.4mm; margin-top: 1mm; }
+  .p1 .bottom .price { text-align: right; line-height: 1; white-space: nowrap; flex: none; }
+  .p1 .bottom .price .camp { display: inline-block; background: #fff; color: var(--orange-d); font-size: 6.6mm; font-weight: 900; padding: 1.6mm 5mm; border-radius: 10mm; margin-bottom: 2.5mm; letter-spacing: .02em; }
+  .p1 .bottom .price .n { font-size: 4.4mm; font-weight: 900; }
+  .p1 .bottom .price .y { font-size: 15mm; margin-top: 1.5mm; font-weight: 900; letter-spacing: -.02em; }
+  .p1 .bottom .price .y small { font-size: 6mm; margin-left: 1mm; }
+  .p1 .bottom .price .tax { font-size: 3.2mm; margin-top: 1.5mm; }
+
+  /* ===== 裏面 ===== */
+  .p2 { background: #fff; padding: 9mm 12mm 0; }
+  .p2 h2 { font-size: 6.6mm; font-weight: 900; color: var(--navy); display: flex; align-items: center; gap: 3mm; }
+  .p2 h2::before { content: ""; width: 2.4mm; height: 7.5mm; background: var(--orange); border-radius: 1mm; }
+  .p2 h2 small { font-size: 3.4mm; font-weight: 500; color: #666; }
+  .menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 4mm; }
+  .card { border: .4mm solid #e6dcc8; border-radius: 3.5mm; overflow: hidden; background: var(--cream); }
+  .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: var(--cream); }
+  .card .body { padding: 2.5mm 3mm 3.2mm; }
+  .card h3 { font-size: 4.2mm; font-weight: 900; color: var(--navy); }
+  .card ul { list-style: none; margin-top: 1.2mm; font-size: 3mm; line-height: 1.55; }
+  .card ul li::before { content: "・"; color: var(--orange); font-weight: 900; }
+  .card.text { background: var(--navy); color: #fff; border-color: var(--navy); display: flex; flex-direction: column; justify-content: center; padding: 4mm 3mm; }
+  .card.text h3 { color: #ffd9a8; font-size: 4.2mm; }
+  .card.text ul { font-size: 3mm; }
+  .card.text .big { font-size: 9mm; font-weight: 900; color: var(--orange); line-height: 1; margin-bottom: 2mm; }
+  .campb { background: var(--orange); color: #fff; font-size: 5mm; padding: .8mm 4mm; border-radius: 6mm; letter-spacing: .02em; }
+  .note-s { font-size: 3mm; color: #666; margin-top: 2.5mm; }
+
+  .price-sec { margin-top: 4.5mm; }
+  .plans { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 4mm; margin-top: 4mm; align-items: end; }
+  .plan { border: .5mm solid var(--navy); border-radius: 4mm; text-align: center; padding: 4mm 3mm 4mm; background: #fff; position: relative; }
+  .plan.main { border-color: var(--orange); border-width: .9mm; background: #fffaf2; padding-top: 6mm; padding-bottom: 5mm; }
+  .plan .tag {
+    position: absolute; top: -3.4mm; left: 50%; transform: translateX(-50%); white-space: nowrap;
+    background: var(--orange); color: #fff; font-size: 3.4mm; font-weight: 900; padding: .8mm 4mm; border-radius: 5mm;
+  }
+  .plan .nm { font-size: 4.4mm; font-weight: 900; color: var(--navy); }
+  .plan .pr { white-space: nowrap; font-size: 8.6mm; font-weight: 900; color: var(--navy); line-height: 1.15; margin-top: 1mm; }
+  .plan.main .pr { font-size: 11mm; color: var(--orange-d); }
+  .plan .pr small { font-size: 4mm; }
+  .plan .reg { font-size: 3.3mm; color: #666; margin-top: .6mm; }
+  .plan .reg::before { content: ""; }
+  .plan .ds { font-size: 3.2mm; margin-top: 1mm; color: #555; }
+  .conds { display: flex; flex-wrap: wrap; gap: 2mm 3mm; margin-top: 3.5mm; }
+  .conds span { background: #eef6f2; color: #1d6b50; border-radius: 5mm; font-size: 3.2mm; font-weight: 700; padding: .9mm 3.4mm; }
+
+  .flow-sec { margin-top: 4.5mm; display: grid; grid-template-columns: 52mm 1fr; gap: 5mm; align-items: center; }
+  .flow-sec img { width: 52mm; border-radius: 4mm; }
+  .steps { list-style: none; margin-top: 2mm; }
+  .steps li { display: flex; gap: 3mm; align-items: flex-start; margin-bottom: 1.8mm; font-size: 3.3mm; line-height: 1.5; }
+  .steps li i { flex: none; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; font-weight: 900; text-align: center; line-height: 6.4mm; font-size: 3.6mm; }
+  .steps b { color: var(--navy); }
+
+  .cs { background: var(--cream); border: .4mm solid #f3d7b0; border-radius: 3.5mm; padding: 2.5mm 2.5mm 2.5mm; text-align: center; }
+  .flow-sec .cs-qr { width: 27mm; height: 27mm; margin: 0 auto; background: #fff; border-radius: 0; }
+  .cs-t { font-size: 2.8mm; line-height: 1.45; margin-top: 1.5mm; }
+  .cs-t b { display: block; font-size: 3.5mm; color: var(--navy); line-height: 1.35; }
+  .cs-t span { display: none; }
+  .cs-t a { display: block; color: #666; text-decoration: none; font-size: 2.3mm; margin-top: .6mm; }
+  .caution { margin-top: 3.5mm; background: #f7f7f7; border-radius: 3mm; padding: 3mm 4mm; font-size: 2.9mm; line-height: 1.6; color: #444; }
+  .caution b { color: var(--navy); }
+
+  .p2 .foot {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 42mm;
+    background: var(--navy); color: #fff; padding: 5mm 12mm;
+    display: grid; grid-template-columns: 1fr 92mm; gap: 5mm; align-items: center;
+  }
+  .p2 .foot .vision { font-size: 5mm; font-weight: 900; line-height: 1.5; }
+  .p2 .foot .vision span { color: #ffd9a8; }
+  .p2 .foot .vision small { display: block; font-size: 3.2mm; font-weight: 500; margin-top: 1.5mm; opacity: .85; }
+  .contact { background: #fff; color: var(--ink); border-radius: 3mm; padding: 3mm 4mm; font-size: 3.2mm; line-height: 1.6; }
+  .contact .ct { font-size: 3.8mm; font-weight: 900; color: var(--navy); }
+  .contact { display: flex; gap: 3.5mm; align-items: center; }
+  .contact .qr { width: 29mm; height: 29mm; flex: none; }
+  .contact .ctext { min-width: 0; }
+  .contact .ct { font-size: 3.5mm !important; line-height: 1.4; }
+  .contact .nm2 { font-size: 3.8mm; font-weight: 900; margin: 1.2mm 0 .8mm; }
+  .contact .small { font-size: 2.7mm; color: #555; line-height: 1.5; display: block; }
+  .contact .fill { display: inline-block; min-width: 46mm; border-bottom: .3mm solid #999; }
+
+  .contact a { color: inherit; text-decoration: none; }
+
+  /* ===== スマホ表示（画面幅が狭いとき）。PC・印刷はA4固定 ===== */
+  @media screen and (max-width: 799px) {
+    html, body { background: #fff; }
+    .page { width: 100%; height: auto; margin: 0; box-shadow: none; overflow: visible; }
+    .page + .page { border-top: 6px solid var(--navy); }
+
+    /* 表面 */
+    .p1 .top { height: auto; padding: 14px 16px; flex-wrap: wrap; gap: 8px; }
+    .brand { font-size: 26px; }
+    .brand small { display: block; margin: 2px 0 0; font-size: 11px; }
+    .badge { font-size: 14px; padding: 6px 14px; }
+    .hero { height: auto; padding: 22px 16px 0; }
+    .hero .lead { font-size: 14px; }
+    .hero h1 { font-size: 46px; margin-top: 8px; }
+    .hero .sub { width: auto; font-size: 16px; margin-top: 14px; }
+    .hero-img { position: static; width: calc(100% + 16px); margin: 18px 0 0; border-radius: 16px 0 0 16px; }
+    .worry { padding: 24px 16px 0; }
+    .sec-title { font-size: 16px; padding: 6px 16px; }
+    .worry ul { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+    .worry li { font-size: 15px; padding: 12px 12px 12px 42px; border-radius: 10px; }
+    .worry li::before { left: 12px; width: 20px; height: 20px; font-size: 13px; line-height: 20px; }
+    .answer { margin: 22px 16px 0; }
+    .answer .arrow { font-size: 22px; }
+    .answer .msg { font-size: 19px; line-height: 1.5; }
+    .points { grid-template-columns: 1fr; gap: 12px; margin: 16px 16px 0; }
+    .point { padding: 14px; border-radius: 14px; }
+    .point .no { font-size: 12px; }
+    .point h3 { font-size: 18px; margin: 2px 0 6px; }
+    .point p { font-size: 14px; }
+    .p1 .bottom { position: static; height: auto; margin-top: 24px; padding: 22px 16px 26px; flex-direction: column; align-items: stretch; gap: 14px; }
+    .p1 .bottom .l .t1 { font-size: 16px; max-width: none; }
+    .p1 .bottom .l .t2 { font-size: 13px; margin-top: 4px; }
+    .p1 .bottom .price { text-align: center; }
+    .p1 .bottom .price .camp { font-size: 22px; padding: 6px 18px; margin-bottom: 10px; }
+    .p1 .bottom .price .n { font-size: 16px; }
+    .p1 .bottom .price .y { font-size: 56px; margin-top: 4px; }
+    .p1 .bottom .price .y small { font-size: 22px; }
+    .p1 .bottom .price .tax { font-size: 12px; margin-top: 4px; }
+
+    /* 裏面 */
+    .p2 { padding: 22px 16px 0; }
+    .p2 h2 { font-size: 20px; flex-wrap: wrap; gap: 6px 10px; }
+    .p2 h2::before { width: 8px; height: 24px; }
+    .p2 h2 small { font-size: 12px; flex-basis: 100%; }
+    .campb { font-size: 16px !important; padding: 3px 12px !important; }
+    .menu { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .card { border-radius: 12px; }
+    .card .body { padding: 8px 10px 12px; }
+    .card h3 { font-size: 15px; }
+    .card ul { font-size: 12px; margin-top: 4px; line-height: 1.6; }
+    .card.text { padding: 14px 12px; }
+    .card.text .big { font-size: 24px !important; margin-bottom: 6px; }
+    .card.text h3 { font-size: 14px !important; }
+    .card.text ul { font-size: 12px; }
+    .note-s { font-size: 12px; margin-top: 8px; }
+    .price-sec { margin-top: 22px; }
+    .plans { grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+    .plan { padding: 14px 12px; border-radius: 14px; }
+    .plan.main { padding-top: 20px; padding-bottom: 16px; }
+    .plan .tag { font-size: 12px; top: -11px; padding: 2px 14px; }
+    .plan .nm { font-size: 16px; }
+    .plan .pr { font-size: 34px; }
+    .plan.main .pr { font-size: 44px; }
+    .plan .pr small { font-size: 15px; }
+    .plan .reg { font-size: 13px; }
+    .plan .ds { font-size: 12px; }
+    .conds { gap: 6px; margin-top: 14px; }
+    .conds span { font-size: 12px; padding: 4px 12px; }
+    .flow-sec { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+    .flow-sec img { width: 100%; border-radius: 14px; }
+    .steps { margin-top: 10px; }
+    .steps li { font-size: 14px; gap: 10px; margin-bottom: 10px; }
+    .steps li i { width: 24px; height: 24px; line-height: 24px; font-size: 13px; }
+    .cs { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; text-align: left; }
+    .flow-sec .cs-qr { width: 96px; height: 96px; margin: 0; flex: none; }
+    .cs-t { font-size: 13px; margin-top: 0; }
+    .cs-t span { display: block; color: #444; margin-top: 4px; }
+    .cs-t b { font-size: 16px; }
+    .cs-t a { font-size: 12px; color: var(--navy); text-decoration: underline; word-break: break-all; }
+    .caution { margin-top: 16px; font-size: 12px; padding: 12px; border-radius: 10px; line-height: 1.7; }
+    .p2 .foot { position: static; height: auto; margin: 22px -16px 0; padding: 22px 16px; grid-template-columns: 1fr; gap: 16px; }
+    .p2 .foot .vision { font-size: 20px; }
+    .p2 .foot .vision small { font-size: 12px; margin-top: 8px; }
+    .contact { padding: 14px; border-radius: 12px; gap: 14px; }
+    .contact .qr { width: 96px; height: 96px; }
+    .contact .ct { font-size: 14px !important; }
+    .contact .nm2 { font-size: 16px; margin: 6px 0 4px; }
+    .contact .small { font-size: 13px; line-height: 1.8; }
+    .contact .small a { color: var(--navy); font-weight: 700; text-decoration: underline; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 表面 ================= -->
+<section class="page p1">
+  <div class="top">
+    <div class="brand">人事広報<small>中小企業の、外部人事・広報担当</small></div>
+    <div class="badge">スタートキャンペーン中！</div>
+  </div>
+
+  <div class="hero">
+    <p class="lead">人事・広報の担当者を雇うほどではない。でも、</p>
+    <h1>いてくれたら<br><em>助かる。</em></h1>
+    <p class="sub">決まった日にお伺いして、<b>人事・採用・広報・事務</b>を実務でお手伝いします。</p>
+    <img class="hero-img" src="img/hero.png" alt="">
+  </div>
+
+  <div class="worry">
+    <span class="sec-title">こんなこと、ありませんか？</span>
+    <ul>
+      <li>求人票が、何年も前のまま</li>
+      <li>ホームページやSNSが止まっている</li>
+      <li>事務の方が、いつも手一杯</li>
+      <li>採用に、時間を割けない</li>
+    </ul>
+  </div>
+
+  <div class="answer">
+    <div class="arrow">▼</div>
+    <div class="msg">相談を考えなくて大丈夫。<em>頼みたい仕事に、印を付けるだけ。</em></div>
+  </div>
+
+  <div class="points">
+    <div class="point">
+      <div class="no">POINT 01</div>
+      <h3>相談より、実務</h3>
+      <p>チェックシートに印を付けるだけ。当日、その仕事を進めます。</p>
+    </div>
+    <div class="point">
+      <div class="no">POINT 02</div>
+      <h3>決まった曜日に訪問</h3>
+      <p>曜日・時間は固定。1回2.5時間（延びても3時間まで、追加料金なし）。</p>
+    </div>
+    <div class="point">
+      <div class="no">POINT 03</div>
+      <h3>繰り返しは仕組みに</h3>
+      <p>毎回同じ転記や集計は、やり方を見直して、手間そのものを減らします。</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="l">
+      <div class="t1">月2回の訪問で、人事・広報の「いつもの仕事」を任せられる。</div>
+      <div class="t2">詳しくは裏面へ</div>
+    </div>
+    <div class="price">
+      <div class="camp">スタートキャンペーン価格！</div>
+      <div class="n">月2回プラン</div>
+      <div class="y">33,000<small>円</small></div>
+      <div class="tax">（税別）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 裏面 ================= -->
+<section class="page p2">
+  <h2>人事広報に頼めるお仕事 <small>※一部です。一覧にない仕事も、まずはご相談ください</small></h2>
+  <div class="menu">
+    <div class="card">
+      <img src="img/recruit.png" alt="">
+      <div class="body">
+        <h3>人事・採用</h3>
+        <ul>
+          <li>求人票の作成・改善</li>
+          <li>求人の提出・更新</li>
+          <li>他社の求人調べ</li>
+          <li>応募者の整理</li>
+          <li>面接資料・高校訪問の準備</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/pr.png" alt="">
+      <div class="body">
+        <h3>広報</h3>
+        <ul>
+          <li>ホームページの更新</li>
+          <li>お知らせ・施工実績の掲載</li>
+          <li>SNS投稿の作成</li>
+          <li>Googleビジネスプロフィール</li>
+          <li>会社紹介資料</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <img src="img/office.png" alt="">
+      <div class="body">
+        <h3>総務・事務</h3>
+        <ul>
+          <li>請求書・領収書の整理</li>
+          <li>Excelの整理・日報の集計</li>
+          <li>書類のひな型づくり</li>
+          <li>フォルダの整理</li>
+          <li>議事録・マニュアル</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card text">
+      <div class="big" style="font-size:7.4mm">仕組み化</div>
+      <h3 style="font-size:3.7mm">毎日の手間を減らす</h3>
+      <ul>
+        <li>転記・集計の見直し</li>
+        <li>書類づくりを楽に</li>
+        <li>今お使いのソフトの活用</li>
+        <li>パソコン操作のサポート</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note-s">※人事・労務まわりは「整理まで」。最終の判断は、お客様にお願いします。</p>
+
+  <div class="price-sec">
+    <h2>料金 <span class="campb">スタートキャンペーン価格！</span><small>※税別・通常価格も税別</small></h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="nm">月1回プラン</div>
+        <div class="pr">18,000<small>円</small></div>
+        <div class="reg">通常価格 33,000円</div>
+        <div class="ds">月1回の訪問</div>
+      </div>
+      <div class="plan main">
+        <div class="tag">基本プラン</div>
+        <div class="nm">月2回プラン</div>
+        <div class="pr">33,000<small>円</small></div>
+        <div class="reg">通常価格 61,600円</div>
+        <div class="ds">月2回の訪問（1回 2.5時間が目安）</div>
+      </div>
+      <div class="plan">
+        <div class="nm">追加1回</div>
+        <div class="pr">16,500<small>円</small></div>
+        <div class="reg">通常価格 30,800円</div>
+        <div class="ds">月2回プランの方が、必要なときに追加</div>
+      </div>
+    </div>
+    <div class="conds">
+      <span>訪問は決まった曜日・時間</span>
+      <span>延びても3時間まで追加料金なし</span>
+      <span>契約期間は3か月から</span>
+    </div>
+  </div>
+
+  <div class="flow-sec">
+    <div class="cs">
+      <img class="cs-qr" src="img/qr_checksheet.png" alt="頼めるお仕事一覧のQRコード">
+      <div class="cs-t"><b>頼めるお仕事一覧は<br>QRからどうぞ</b><span>QRコードを読み取ると、チェックシートが開きます。</span><a href="https://yuudaic.github.io/hrpr-checksheet/">yuudaic.github.io/hrpr-checksheet</a></div>
+    </div>
+    <div>
+      <h2>ご利用の流れ</h2>
+      <ol class="steps">
+        <li><i>1</i><span><b>印を付けて、トレーへ。</b>頼みたい仕事にチェック。書類やデータは、依頼用のトレー（またはフォルダ）に入れておくだけ。</span></li>
+        <li><i>2</i><span><b>訪問日に、その場で進めます。</b>優先順位を確認して、時間内に実務を処理します。</span></li>
+        <li><i>3</i><span><b>成果物をお渡し。</b>終わらなかった分は次回へ。繰り返す仕事は、仕組みにします。</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="caution">
+    <b>ご確認ください：</b>持ち帰りの作業、緊急・即日のご依頼、訪問日以外の常時対応は行っていません。ホームページ・採用サイトの新規制作、パンフレット・チラシ・動画の制作、システム開発などは、別途お見積もりです（ご承認後に着手）。振込の実行、経営・採用・労務・税務の判断は行いません。遠方の場合は、交通費をご相談させてください。
+  </div>
+
+  <div class="foot">
+    <div class="vision">中小企業に、<span>新たな仲間を。</span><br>18歳に、<span>豊かな選択肢を。</span>
+      <small>人事広報｜日常業務の負担を減らし、採用・育成に使える時間を。</small>
+    </div>
+    <div class="contact">
+      <img class="qr" src="img/qr.png" alt="QRコード">
+      <div class="ctext">
+        <div class="ct">お問い合わせ・お申込みは<br>QRコードから</div>
+        <div class="nm2">人事広報　千葉 雄大</div>
+        <span class="small">メール：<a href="mailto:info@yuudai.site">info@yuudai.site</a><br>Web：<a href="https://yuudai.site">https://yuudai.site</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
